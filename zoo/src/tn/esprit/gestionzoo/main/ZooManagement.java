@@ -1,6 +1,7 @@
 package tn.esprit.gestionzoo.main;
 
 import tn.esprit.gestionzoo.entities.*;
+import tn.esprit.gestionzoo.enums.Food;
 import tn.esprit.gestionzoo.exceptions.InvalidAgeException;
 import tn.esprit.gestionzoo.exceptions.ZooFullException;
 
@@ -118,6 +119,26 @@ public class ZooManagement {
         Penguin pinguCopy = new Penguin("Other", "Pingu", 3, false, "Antarctica", 50f);
         System.out.println("pingu equals pinguCopy? " + pingu.equals(pinguCopy)); // true
         System.out.println("pingu equals pingo? " + pingu.equals(pingo));         // false
+
+        // ================= PROSIT 8 =================
+        // Instruction 38: create Aquatic, Penguin and Terrestrial objects and test the methods.
+        // Aquatic is abstract (Instruction 28), so the Aquatic object is a Dolphin
+        // stored in an Aquatic reference.
+        Aquatic nemo = new Dolphin("Delphinidae", "Nemo", 6, true, "Atlantic", 30f);
+        Penguin skipper = new Penguin("Spheniscidae", "Skipper", 5, false, "Antarctica", 150f);
+        Terrestrial leo = new Terrestrial("Felidae", "Leo", 8, true, 4);
+
+        // Carnivore (Aquatic and its children)
+        nemo.eatMeat(Food.MEAT);
+        nemo.eatMeat(Food.PLANT);
+        skipper.eatMeat(Food.MEAT);   // Penguin inherits eatMeat from Aquatic
+        skipper.eatMeat(Food.BOTH);
+
+        // Omnivore (Terrestrial)
+        leo.eatMeat(Food.MEAT);
+        leo.eatPlant(Food.PLANT);
+        leo.eatPlantAndMeet(Food.BOTH);
+        leo.eatPlant(Food.MEAT);
 
         sc.close();
     }
